@@ -100,6 +100,21 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
+    /* 视图切换淡入动画 */
+    .view-fade {
+      animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* 自定义滚动条 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -122,7 +137,7 @@
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <!-- 左侧极简 Logo -->
-      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+      <a href="#top" onclick="navigateHome(event, 'top')" class="flex items-center gap-2.5 group focus:outline-none">
         <span class="relative flex h-3 w-3 items-center justify-center">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-300 glow-dot"></span>
@@ -134,10 +149,10 @@
 
       <!-- 桌面端导航链接 -->
       <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
-        <a href="#about" class="hover:text-white transition-colors">关于我</a>
-        <a href="#projects" class="hover:text-white transition-colors">AI 探索</a>
-        <a href="#stack" class="hover:text-white transition-colors">项目与工具</a>
-        <a href="#contact" class="px-4 py-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/60 transition-all">
+        <a href="#about" onclick="navigateHome(event, 'about')" class="hover:text-white transition-colors">关于我</a>
+        <a href="#projects" onclick="navigateHome(event, 'projects')" class="hover:text-white transition-colors">AI 探索</a>
+        <a href="#stack" onclick="navigateHome(event, 'stack')" class="hover:text-white transition-colors">项目与工具</a>
+        <a href="#contact" onclick="navigateHome(event, 'contact')" class="px-4 py-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/60 transition-all">
           联系我
         </a>
       </nav>
@@ -155,14 +170,17 @@
 
     <!-- 移动端折叠菜单 -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-[#05070b]/95 backdrop-blur-xl px-5 py-4 space-y-3 text-sm text-slate-300">
-      <a href="#about" class="block py-1.5 hover:text-white mobile-link">关于我</a>
-      <a href="#projects" class="block py-1.5 hover:text-white mobile-link">AI 探索</a>
-      <a href="#stack" class="block py-1.5 hover:text-white mobile-link">项目与工具</a>
-      <a href="#contact" class="block py-2 text-center rounded-full border border-sky-400/30 bg-sky-500/10 text-sky-300 mobile-link">联系我</a>
+      <a href="#about" onclick="navigateHome(event, 'about')" class="block py-1.5 hover:text-white mobile-link">关于我</a>
+      <a href="#projects" onclick="navigateHome(event, 'projects')" class="block py-1.5 hover:text-white mobile-link">AI 探索</a>
+      <a href="#stack" onclick="navigateHome(event, 'stack')" class="block py-1.5 hover:text-white mobile-link">项目与工具</a>
+      <a href="#contact" onclick="navigateHome(event, 'contact')" class="block py-2 text-center rounded-full border border-sky-400/30 bg-sky-500/10 text-sky-300 mobile-link">联系我</a>
     </div>
   </header>
 
-  <main id="top">
+  <!-- 首页视图容器 -->
+  <main id="home-view">
+    <div id="top"></div>
+
     <!-- 2. 首屏 Hero 区域 -->
     <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-grid">
       <!-- 动态微光粒子与射线 Canvas -->
@@ -260,7 +278,7 @@
       </div>
     </section>
 
-    <!-- 4. AI 探索与项目展示 -->
+    <!-- 4. AI 探索与项目展示（可点击跳转详情页） -->
     <section id="projects" class="py-24 sm:py-32 relative border-t border-white/5">
       <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full bg-indigo-500/5 blur-3xl"></div>
 
@@ -271,13 +289,13 @@
             <h2 class="text-3xl sm:text-4xl font-bold text-white">AI 探索与项目方向</h2>
           </div>
           <p class="text-slate-400 text-sm sm:text-base max-w-md">
-            聚焦实用场景，持续迭代个人在人工智能领域的工作流与小型作品。
+            聚焦实用场景，点击任意卡片即可查看该方向的探索初衷、实现思路与规划。
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- 卡片 1 -->
-          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+          <a href="#/project/agent-workflow" class="glow-card rounded-2xl p-8 flex flex-col justify-between group cursor-pointer block focus:outline-none focus:ring-2 focus:ring-sky-400/50">
             <div>
               <div class="flex items-center justify-between mb-6">
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/20">
@@ -292,15 +310,23 @@
                 探索 AI 辅助编码（Vibe Coding）与 Multi-Agent 协作模式，让不同角色的大模型协同完成需求拆解、代码编写与审查验证。
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Cursor</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Agent 编排</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">代码重构</span>
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
+              <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Cursor</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Agent 编排</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">代码重构</span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-sky-400 group-hover:translate-x-1 transition-transform shrink-0">
+                查看详情
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
-          </article>
+          </a>
 
           <!-- 卡片 2 -->
-          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+          <a href="#/project/llm-app" class="glow-card rounded-2xl p-8 flex flex-col justify-between group cursor-pointer block focus:outline-none focus:ring-2 focus:ring-indigo-400/50">
             <div>
               <div class="flex items-center justify-between mb-6">
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">
@@ -315,15 +341,23 @@
                 打磨结构化 Prompt 模板与上下文管理策略，挖掘不同大模型的擅长领域，提升复杂任务的输出稳定性与专业深度。
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Prompt Design</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">结构化输出</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">API 集成</span>
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
+              <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Prompt Design</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">结构化输出</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">API 集成</span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-indigo-400 group-hover:translate-x-1 transition-transform shrink-0">
+                查看详情
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
-          </article>
+          </a>
 
           <!-- 卡片 3 -->
-          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+          <a href="#/project/automation" class="glow-card rounded-2xl p-8 flex flex-col justify-between group cursor-pointer block focus:outline-none focus:ring-2 focus:ring-cyan-400/50">
             <div>
               <div class="flex items-center justify-between mb-6">
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-400/20">
@@ -338,15 +372,23 @@
                 结合 AI 自动生成测试用例、分析日志报错与构建轻量化个人小工具，显著缩短从想法验证到日常使用的周期。
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">自动测试</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Python 脚本</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">效率插件</span>
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
+              <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">自动测试</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Python 脚本</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">效率插件</span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 group-hover:translate-x-1 transition-transform shrink-0">
+                查看详情
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
-          </article>
+          </a>
 
           <!-- 卡片 4 -->
-          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+          <a href="#/project/knowledge" class="glow-card rounded-2xl p-8 flex flex-col justify-between group cursor-pointer block focus:outline-none focus:ring-2 focus:ring-purple-400/50">
             <div>
               <div class="flex items-center justify-between mb-6">
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/10 text-purple-300 border border-purple-400/20">
@@ -361,12 +403,20 @@
                 探索个人 RAG（检索增强生成）与自动化摘要流程，将碎片化的阅读笔记与技术文档串联成可随时问答的个人第二大脑。
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">RAG</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Markdown</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">信息提炼</span>
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
+              <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">RAG</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Markdown</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">信息提炼</span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-purple-400 group-hover:translate-x-1 transition-transform shrink-0">
+                查看详情
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -410,6 +460,14 @@
     </section>
   </main>
 
+  <!-- 项目详情页视图容器（通过 Hash 路由动态切换显示） -->
+  <main id="detail-view" class="hidden min-h-screen pt-28 pb-24 relative bg-grid">
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[36rem] sm:w-[48rem] h-[20rem] rounded-full bg-gradient-to-b from-sky-500/15 via-indigo-500/5 to-transparent blur-3xl"></div>
+    <div id="detail-content" class="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
+      <!-- 动态渲染区 -->
+    </div>
+  </main>
+
   <!-- 6. 页脚 Footer / 联系方式 -->
   <footer id="contact" class="border-t border-white/5 bg-[#030407] py-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -448,8 +506,238 @@
     </div>
   </footer>
 
-  <!-- 轻量级交互脚本：移动端菜单、卡片光影追踪、Hero 动态微光射线 -->
+  <!-- 交互脚本：移动端菜单、卡片光影追踪、Hero 动态微光射线、Hash 路由详情页 -->
   <script>
+    // 项目详情数据（你可以随时在这里替换成自己的真实记录）
+    const projectOrder = ['agent-workflow', 'llm-app', 'automation', 'knowledge'];
+    const projectsData = {
+      'agent-workflow': {
+        num: '01',
+        tag: 'Workflow',
+        badgeClass: 'bg-sky-500/10 text-sky-300 border-sky-400/20',
+        title: 'AI 编程与多智能体工作流',
+        summary: '探索 AI 辅助编码（Vibe Coding）与 Multi-Agent 协作模式，让不同角色的大模型协同完成需求拆解、代码编写与审查验证。',
+        motivation: '在实际开发和日常构想中，单个对话框往往容易在上下文变长后迷失重点。通过将任务拆分为“规划者、执行者、审查者”等不同角色，可以让 AI 像一个克制而高效的小团队一样协同工作，把人的精力重新放回真正的判断与创造上。',
+        approach: [
+          '设计通用的多角色 Prompt 协议，解耦具体业务背景，使其可复用在各类软件与工具开发中。',
+          '结合 Cursor 等 AI 编程环境，沉淀代码规范、目录结构与自动化测试的上下文模板。',
+          '通过分步确认与审查闭环，减少大模型幻觉带来的返工成本。'
+        ],
+        roadmap: [
+          { status: '进行中', text: '完善通用型 Multi-Agent 任务拆解与审查提示词模板' },
+          { status: '计划中', text: '整理常见工程场景（管理系统、工具脚本、静态站）的协作案例' },
+          { status: '长期', text: '持续跟踪开源 Agent 框架的轻量级落地方式' }
+        ],
+        tools: ['Cursor', 'Agent 编排', '代码重构', 'GitHub Copilot', 'Claude']
+      },
+      'llm-app': {
+        num: '02',
+        tag: 'LLM App',
+        badgeClass: 'bg-indigo-500/10 text-indigo-300 border-indigo-400/20',
+        title: '大模型应用与提示词工程',
+        summary: '打磨结构化 Prompt 模板与上下文管理策略，挖掘不同大模型的擅长领域，提升复杂任务的输出稳定性与专业深度。',
+        motivation: '同样的模型，在不同的提问结构与上下文组织下，产出质量往往相差甚远。我希望系统记录自己在日常使用中验证过的有效模式，让 AI 的回答更稳定、更贴近真实意图。',
+        approach: [
+          '对比不同模型在逻辑推理、长文本总结、创意表达和代码生成上的边界与风格差异。',
+          '采用结构化输出约束（如 JSON / Markdown 模板），方便后续与自动化流程衔接。',
+          '建立个人高频 Prompt 库，按场景持续迭代并标注适用模型与注意事项。'
+        ],
+        roadmap: [
+          { status: '进行中', text: '整理个人常用的结构化提问与复盘模板' },
+          { status: '计划中', text: '尝试通过 API 搭建轻量化单页 AI 小工具' },
+          { status: '长期', text: '探索长上下文管理与更低成本的调用组合' }
+        ],
+        tools: ['Prompt Design', '结构化输出', 'API 集成', 'ChatGPT', 'Gemini']
+      },
+      'automation': {
+        num: '03',
+        tag: 'Automation',
+        badgeClass: 'bg-cyan-500/10 text-cyan-300 border-cyan-400/20',
+        title: 'AI 辅助测试与效率工具',
+        summary: '结合 AI 自动生成测试用例、分析日志报错与构建轻量化个人小工具，显著缩短从想法验证到日常使用的周期。',
+        motivation: '许多繁琐且重复的检查与整理工作最容易消耗心力。借助 AI 和简单的脚本，把这些机械环节自动化，不仅能减少疏漏，也能为生活和思考留出更多空间。',
+        approach: [
+          '利用 AI 根据需求文档快速梳理边界条件、异常场景与回归测试清单。',
+          '在排查报错时，将日志摘要与上下文交给模型辅助定位根因并生成修复建议。',
+          '围绕日常痛点编写小巧的 Python 脚本或单页 HTML 工具，做到即开即用。'
+        ],
+        roadmap: [
+          { status: '进行中', text: '沉淀 AI 辅助测试用例生成与日志分析的实用清单' },
+          { status: '计划中', text: '开发 2-3 个可直接托管在 GitHub Pages 的纯前端小工具' },
+          { status: '长期', text: '探索低代码工作流（Dify / Coze）与本地脚本的联动' }
+        ],
+        tools: ['自动测试', 'Python 脚本', '效率插件', 'Dify / Coze']
+      },
+      'knowledge': {
+        num: '04',
+        tag: 'Knowledge',
+        badgeClass: 'bg-purple-500/10 text-purple-300 border-purple-400/20',
+        title: '知识库与笔记自动化',
+        summary: '探索个人 RAG（检索增强生成）与自动化摘要流程，将碎片化的阅读笔记与技术文档串联成可随时问答的个人第二大脑。',
+        motivation: '信息泛滥的时代，真正稀缺的是经过消化、能随时被唤醒的知识。我想借助 AI 降低整理与归档的门槛，让每一次阅读与思考都能留下来，照亮未来的某个时刻。',
+        approach: [
+          '以纯文本 Markdown 作为长期保存格式，确保个人知识资产的简洁与可迁移性。',
+          '使用 AI 对长文章、技术文档和零散想法进行摘要提炼、标签归类与关联挖掘。',
+          '结合检索增强思路，在需要时基于自己的历史笔记进行精准问答与回顾。'
+        ],
+        roadmap: [
+          { status: '进行中', text: '统一 Markdown 笔记的命名、标签与摘要规范' },
+          { status: '计划中', text: '实践轻量化本地/云端 RAG 个人问答方案' },
+          { status: '长期', text: '把沉淀后的公开笔记逐步整理成博客栏目' }
+        ],
+        tools: ['RAG', 'Markdown', '信息提炼', 'Hugging Face']
+      }
+    };
+
+    const homeView = document.getElementById('home-view');
+    const detailView = document.getElementById('detail-view');
+    const detailContent = document.getElementById('detail-content');
+
+    function renderProjectDetail(slug) {
+      const data = projectsData[slug];
+      if (!data) {
+        showHome();
+        return;
+      }
+
+      const idx = projectOrder.indexOf(slug);
+      const prevSlug = projectOrder[(idx - 1 + projectOrder.length) % projectOrder.length];
+      const nextSlug = projectOrder[(idx + 1) % projectOrder.length];
+      const prevData = projectsData[prevSlug];
+      const nextData = projectsData[nextSlug];
+
+      detailContent.innerHTML = `
+        <div class="view-fade">
+          <!-- 返回按钮 -->
+          <a href="#projects" onclick="navigateHome(event, 'projects')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-sky-300 transition-colors mb-10 group">
+            <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>返回 AI 探索</span>
+          </a>
+
+          <!-- 标题头 -->
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-medium border ${data.badgeClass}">
+                ${data.tag}
+              </span>
+              <span class="text-xs text-slate-500 font-mono">PROJECT ${data.num}</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold text-white mb-5 leading-tight">${data.title}</h1>
+            <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-3xl">
+              ${data.summary}
+            </p>
+          </div>
+
+          <!-- 内容主体卡片 -->
+          <div class="space-y-6 mb-14">
+            <div class="glow-card rounded-2xl p-7 sm:p-8">
+              <h2 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                探索初衷
+              </h2>
+              <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                ${data.motivation}
+              </p>
+            </div>
+
+            <div class="glow-card rounded-2xl p-7 sm:p-8">
+              <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                实现思路
+              </h2>
+              <ul class="space-y-3 text-slate-400 text-sm sm:text-base leading-relaxed">
+                ${data.approach.map(item => `
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400/70 shrink-0"></span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="glow-card rounded-2xl p-7 sm:p-8">
+              <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                进展与规划
+              </h2>
+              <div class="space-y-3">
+                ${data.roadmap.map(step => `
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                    <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/[0.06] text-sky-300 shrink-0">${step.status}</span>
+                    <span class="text-sm text-slate-300">${step.text}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glow-card rounded-2xl p-7 sm:p-8">
+              <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                关联工具与关键词
+              </h2>
+              <div class="flex flex-wrap gap-2.5">
+                ${data.tools.map(tool => `
+                  <span class="px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-xs sm:text-sm text-slate-200">${tool}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 上 / 下一个项目切换 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-white/10">
+            <a href="#/project/${prevSlug}" class="glow-card rounded-xl p-5 group block">
+              <div class="text-xs text-slate-500 mb-1">← 上一个方向</div>
+              <div class="text-sm sm:text-base font-medium text-slate-200 group-hover:text-sky-300 transition-colors">${prevData.title}</div>
+            </a>
+            <a href="#/project/${nextSlug}" class="glow-card rounded-xl p-5 group block sm:text-right">
+              <div class="text-xs text-slate-500 mb-1">下一个方向 →</div>
+              <div class="text-sm sm:text-base font-medium text-slate-200 group-hover:text-sky-300 transition-colors">${nextData.title}</div>
+            </a>
+          </div>
+        </div>
+      `;
+
+      homeView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+      bindGlowCards();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function showHome(scrollTargetId) {
+      detailView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 30);
+      }
+    }
+
+    function navigateHome(e, sectionId) {
+      if (location.hash.startsWith('#/project/')) {
+        e.preventDefault();
+        history.pushState(null, '', sectionId === 'top' ? '#' : `#${sectionId}`);
+        showHome(sectionId === 'top' ? null : sectionId);
+        if (sectionId === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function handleRoute() {
+      const hash = location.hash || '';
+      if (hash.startsWith('#/project/')) {
+        const slug = hash.replace('#/project/', '').trim();
+        renderProjectDetail(slug);
+      } else {
+        const targetId = hash.startsWith('#') && hash.length > 1 ? hash.slice(1) : null;
+        showHome(targetId);
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+
     // 1. 移动端菜单切换
     const menuBtn = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -471,15 +759,20 @@
     });
 
     // 2. 卡片鼠标悬停微光边框追踪
-    document.querySelectorAll('.glow-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+    function bindGlowCards() {
+      document.querySelectorAll('.glow-card').forEach(card => {
+        if (card.dataset.glowBound) return;
+        card.dataset.glowBound = 'true';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
       });
-    });
+    }
+    bindGlowCards();
 
     // 3. 首屏 Canvas 轻量级动态微光与粒子背景
     const canvas = document.getElementById('ray-canvas');
@@ -512,45 +805,47 @@
     let time = 0;
     function draw() {
       time += 0.004;
-      ctx.clearRect(0, 0, width, height);
+      if (width > 0 && height > 0) {
+        ctx.clearRect(0, 0, width, height);
 
-      // 绘制柔和的顶部斜向微光射线
-      ctx.save();
-      const rayCount = 3;
-      for (let i = 0; i < rayCount; i++) {
-        const offset = Math.sin(time + i * 2.1) * 80;
-        const xStart = width * (0.28 + i * 0.22) + offset;
-        const grad = ctx.createLinearGradient(xStart, 0, xStart - 160, height * 0.85);
-        grad.addColorStop(0, i === 1 ? 'rgba(99, 102, 241, 0.10)' : 'rgba(56, 189, 248, 0.08)');
-        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        // 绘制柔和的顶部斜向微光射线
+        ctx.save();
+        const rayCount = 3;
+        for (let i = 0; i < rayCount; i++) {
+          const offset = Math.sin(time + i * 2.1) * 80;
+          const xStart = width * (0.28 + i * 0.22) + offset;
+          const grad = ctx.createLinearGradient(xStart, 0, xStart - 160, height * 0.85);
+          grad.addColorStop(0, i === 1 ? 'rgba(99, 102, 241, 0.10)' : 'rgba(56, 189, 248, 0.08)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
 
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(xStart - 60, 0);
-        ctx.lineTo(xStart + 60, 0);
-        ctx.lineTo(xStart - 80, height * 0.9);
-        ctx.lineTo(xStart - 280, height * 0.9);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
-
-      // 绘制漂浮微光粒子
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(xStart - 60, 0);
+          ctx.lineTo(xStart + 60, 0);
+          ctx.lineTo(xStart - 80, height * 0.9);
+          ctx.lineTo(xStart - 280, height * 0.9);
+          ctx.closePath();
+          ctx.fill();
         }
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
+        ctx.restore();
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
-        ctx.fill();
+        // 绘制漂浮微光粒子
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
+          ctx.fill();
+        }
       }
 
       requestAnimationFrame(draw);
@@ -561,11 +856,12 @@
       initParticles();
     });
 
-    window.onload = function () {
+    window.addEventListener('load', () => {
       resizeCanvas();
       initParticles();
       draw();
-    };
+      handleRoute();
+    });
   </script>
 </body>
 </html>
