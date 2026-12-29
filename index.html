@@ -1,12 +1,574 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的个人主页</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneRay (一心光) | AI 应用探索与实践</title>
+  <meta name="description" content="OneRay (一心光) 的个人主页，专注于 AI 应用探索、自动化工作流与效率工具实践。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          },
+          colors: {
+            surface: '#0a0d14',
+            card: 'rgba(18, 24, 38, 0.65)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 全局暗色背景与微光质感 */
+    body {
+      background-color: #05070b;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* 顶部微光点呼吸效果 */
+    .glow-dot {
+      box-shadow: 0 0 12px 2px rgba(56, 189, 248, 0.8), 0 0 24px 4px rgba(99, 102, 241, 0.5);
+    }
+
+    /* 玻璃拟态导航栏 */
+    .glass-nav {
+      background: rgba(5, 7, 11, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* 卡片悬停光影反馈 */
+    .glow-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.7), rgba(10, 14, 23, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.35), transparent 40%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .glow-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.28);
+      box-shadow: 0 20px 40px -20px rgba(56, 189, 248, 0.18);
+    }
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 文字渐变 */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 轻量级背景网格 */
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+  </style>
 </head>
-<body>
-  <h1>你好，欢迎来到我的个人网站！</h1>
-  <p>这是通过 GitHub Pages 搭建的第一个页面。</p>
+<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- 1. 顶部导航栏 -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- 左侧极简 Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="relative flex h-3 w-3 items-center justify-center">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-300 glow-dot"></span>
+        </span>
+        <span class="text-lg font-semibold tracking-wide text-white group-hover:text-sky-200 transition-colors">
+          OneRay
+        </span>
+      </a>
+
+      <!-- 桌面端导航链接 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <a href="#about" class="hover:text-white transition-colors">关于我</a>
+        <a href="#projects" class="hover:text-white transition-colors">AI 探索</a>
+        <a href="#stack" class="hover:text-white transition-colors">项目与工具</a>
+        <a href="#contact" class="px-4 py-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/60 transition-all">
+          联系我
+        </a>
+      </nav>
+
+      <!-- 移动端菜单按钮 -->
+      <button id="menu-btn" type="button" aria-label="切换菜单" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 移动端折叠菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-[#05070b]/95 backdrop-blur-xl px-5 py-4 space-y-3 text-sm text-slate-300">
+      <a href="#about" class="block py-1.5 hover:text-white mobile-link">关于我</a>
+      <a href="#projects" class="block py-1.5 hover:text-white mobile-link">AI 探索</a>
+      <a href="#stack" class="block py-1.5 hover:text-white mobile-link">项目与工具</a>
+      <a href="#contact" class="block py-2 text-center rounded-full border border-sky-400/30 bg-sky-500/10 text-sky-300 mobile-link">联系我</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. 首屏 Hero 区域 -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-grid">
+      <!-- 动态微光粒子与射线 Canvas -->
+      <canvas id="ray-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <!-- 柔和径向光晕装饰 -->
+      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[36rem] sm:w-[54rem] h-[24rem] rounded-full bg-gradient-to-b from-sky-500/20 via-indigo-500/10 to-transparent blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-[#05070b] to-transparent"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <!-- 顶部小徽章 -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md text-xs sm:text-sm text-sky-300 mb-8 animate-float">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+          <span>探索人工智能的无限边界</span>
+        </div>
+
+        <!-- 主标题 -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6 text-gradient leading-tight">
+          一心光 · OneRay
+        </h1>
+
+        <!-- 副标题 -->
+        <p class="text-base sm:text-xl text-slate-300/90 max-w-2xl mx-auto leading-relaxed font-light mb-10">
+          专注于 AI 应用探索与实践。以纯粹的专注力，借助人工智能的微光，重塑工作流、激发创造力与持续进化。
+        </p>
+
+        <!-- 行动按钮 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold text-sm sm:text-base shadow-[0_0_30px_-5px_rgba(56,189,248,0.5)] hover:shadow-[0_0_40px_-2px_rgba(56,189,248,0.75)] hover:scale-[1.02] active:scale-[0.98] transition-all">
+            探索项目
+          </a>
+          <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-white font-medium text-sm sm:text-base hover:bg-white/[0.08] hover:border-white/30 transition-all backdrop-blur-md">
+            联系我
+          </a>
+        </div>
+      </div>
+
+      <!-- 向下滚动引导 -->
+      <a href="#about" aria-label="向下滚动" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 hover:text-sky-300 transition-colors animate-bounce">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- 3. 关于我 / 核心理念 -->
+    <section id="about" class="py-24 sm:py-32 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14">
+          <p class="text-sky-400 text-xs sm:text-sm font-medium tracking-widest uppercase mb-3">Philosophy</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-5">关于我与核心理念</h2>
+          <p class="text-slate-400 leading-relaxed text-base sm:text-lg">
+            「<span class="text-white font-medium">一心</span>」代表在喧嚣的技术浪潮中保持专注与纯粹，深耕真正有价值的问题；「<span class="text-white font-medium">光</span>」则象征 AI 带来的启发、洞察与效率跃迁。我希望通过持续的实践与记录，将前沿的 AI 能力转化为日常可落地的工具与方法论。
+          </p>
+        </div>
+
+        <!-- 3 个理念卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glow-card rounded-2xl p-7">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-300 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2.5">AI 工具流</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              将大语言模型与专业工具深度融合，构建从信息检索、思考整理到内容生成的流畅工作管线。
+            </p>
+          </div>
+
+          <div class="glow-card rounded-2xl p-7">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-300 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2.5">自动化与提效</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              借助智能体（Agent）与脚本自动化，把重复繁琐的事务交给机器，释放时间专注于创造与决策。
+            </p>
+          </div>
+
+          <div class="glow-card rounded-2xl p-7">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2.5">持续学习与分享</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              保持对前沿 AI 论文、开源项目与实用技巧的敏锐度，在实践中沉淀经验并乐于公开交流。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AI 探索与项目展示 -->
+    <section id="projects" class="py-24 sm:py-32 relative border-t border-white/5">
+      <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full bg-indigo-500/5 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+          <div>
+            <p class="text-sky-400 text-xs sm:text-sm font-medium tracking-widest uppercase mb-3">Exploration</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">AI 探索与项目方向</h2>
+          </div>
+          <p class="text-slate-400 text-sm sm:text-base max-w-md">
+            聚焦实用场景，持续迭代个人在人工智能领域的工作流与小型作品。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 卡片 1 -->
+          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/20">
+                  Workflow
+                </span>
+                <span class="text-xs text-slate-500 font-mono">01</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-sky-200 transition-colors">
+                AI 编程与多智能体工作流
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                探索 AI 辅助编码（Vibe Coding）与 Multi-Agent 协作模式，让不同角色的大模型协同完成需求拆解、代码编写与审查验证。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Cursor</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Agent 编排</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">代码重构</span>
+            </div>
+          </article>
+
+          <!-- 卡片 2 -->
+          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">
+                  LLM App
+                </span>
+                <span class="text-xs text-slate-500 font-mono">02</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-indigo-200 transition-colors">
+                大模型应用与提示词工程
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                打磨结构化 Prompt 模板与上下文管理策略，挖掘不同大模型的擅长领域，提升复杂任务的输出稳定性与专业深度。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Prompt Design</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">结构化输出</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">API 集成</span>
+            </div>
+          </article>
+
+          <!-- 卡片 3 -->
+          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-400/20">
+                  Automation
+                </span>
+                <span class="text-xs text-slate-500 font-mono">03</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-cyan-200 transition-colors">
+                AI 辅助测试与效率工具
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                结合 AI 自动生成测试用例、分析日志报错与构建轻量化个人小工具，显著缩短从想法验证到日常使用的周期。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">自动测试</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Python 脚本</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">效率插件</span>
+            </div>
+          </article>
+
+          <!-- 卡片 4 -->
+          <article class="glow-card rounded-2xl p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/10 text-purple-300 border border-purple-400/20">
+                  Knowledge
+                </span>
+                <span class="text-xs text-slate-500 font-mono">04</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-purple-200 transition-colors">
+                知识库与笔记自动化
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                探索个人 RAG（检索增强生成）与自动化摘要流程，将碎片化的阅读笔记与技术文档串联成可随时问答的个人第二大脑。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 text-xs text-slate-400">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">RAG</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">Markdown</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04]">信息提炼</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 常用 AI 工具栈 -->
+    <section id="stack" class="py-20 sm:py-24 border-t border-white/5">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+        <p class="text-sky-400 text-xs sm:text-sm font-medium tracking-widest uppercase mb-3">Toolkit</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">常用 AI 工具栈</h2>
+        <p class="text-slate-400 text-sm sm:text-base mb-10 max-w-xl mx-auto">
+          工欲善其事，必先利其器。以下是我日常高频使用与持续关注的模型及效率平台。
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-3.5">
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-sky-200 transition-all cursor-default">
+            ChatGPT
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-indigo-400/40 hover:bg-indigo-500/10 hover:text-indigo-200 transition-all cursor-default">
+            Claude
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-200 transition-all cursor-default">
+            Gemini
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-sky-200 transition-all cursor-default">
+            Cursor
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-purple-400/40 hover:bg-purple-500/10 hover:text-purple-200 transition-all cursor-default">
+            Hugging Face
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-emerald-400/40 hover:bg-emerald-500/10 hover:text-emerald-200 transition-all cursor-default">
+            GitHub Copilot
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-amber-400/40 hover:bg-amber-500/10 hover:text-amber-200 transition-all cursor-default">
+            Dify / Coze
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-pink-400/40 hover:bg-pink-500/10 hover:text-pink-200 transition-all cursor-default">
+            Obsidian
+          </span>
+          <span class="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-sky-400/40 hover:bg-sky-500/10 hover:text-sky-200 transition-all cursor-default">
+            GitHub Pages
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. 页脚 Footer / 联系方式 -->
+  <footer id="contact" class="border-t border-white/5 bg-[#030407] py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-white/5">
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400 glow-dot"></span>
+            <span class="text-lg font-semibold text-white">OneRay (一心光)</span>
+          </div>
+          <p class="text-sm text-slate-400">
+            欢迎交流 AI 应用、效率工具或任何有趣的想法。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="https://oneray.github.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-sky-400/40 hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="mailto:slheros@163.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] text-sm text-slate-200 hover:border-sky-400/40 hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>slheros@163.com</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 OneRay (一心光). All rights reserved.</p>
+        <p>Built with focus &amp; deployed on GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 轻量级交互脚本：移动端菜单、卡片光影追踪、Hero 动态微光射线 -->
+  <script>
+    // 1. 移动端菜单切换
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. 卡片鼠标悬停微光边框追踪
+    document.querySelectorAll('.glow-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // 3. 首屏 Canvas 轻量级动态微光与粒子背景
+    const canvas = document.getElementById('ray-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initParticles() {
+      const count = width < 640 ? 28 : 52;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.6 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.3 - 0.08,
+        alpha: Math.random() * 0.55 + 0.15,
+      }));
+    }
+
+    let time = 0;
+    function draw() {
+      time += 0.004;
+      ctx.clearRect(0, 0, width, height);
+
+      // 绘制柔和的顶部斜向微光射线
+      ctx.save();
+      const rayCount = 3;
+      for (let i = 0; i < rayCount; i++) {
+        const offset = Math.sin(time + i * 2.1) * 80;
+        const xStart = width * (0.28 + i * 0.22) + offset;
+        const grad = ctx.createLinearGradient(xStart, 0, xStart - 160, height * 0.85);
+        grad.addColorStop(0, i === 1 ? 'rgba(99, 102, 241, 0.10)' : 'rgba(56, 189, 248, 0.08)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(xStart - 60, 0);
+        ctx.lineTo(xStart + 60, 0);
+        ctx.lineTo(xStart - 80, height * 0.9);
+        ctx.lineTo(xStart - 280, height * 0.9);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 绘制漂浮微光粒子
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initParticles();
+      draw();
+    };
+  </script>
 </body>
 </html>
